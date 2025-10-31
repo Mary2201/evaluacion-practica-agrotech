@@ -1,0 +1,24 @@
+2025-10-30 20:42:11.124 INFO  [main] org.apache.camel.main.MainSupport - Apache Camel (Main) 4.6.0 is starting
+2025-10-30 20:42:11.980 INFO  [main] org.apache.camel.impl.engine.AbstractCamelContext - Routes startup (total:3)
+2025-10-30 20:42:12.121 INFO  [main] org.apache.camel.impl.engine.AbstractCamelContext - Route: file-transfer started and consuming from: file://input?fileName=sensores.csv&move=../processed
+2025-10-30 20:42:12.130 INFO  [main] org.apache.camel.impl.engine.AbstractCamelContext - Route: shared-db started and consuming from: seda://toAgroAnalyzer
+2025-10-30 20:42:12.140 INFO  [main] org.apache.camel.impl.engine.AbstractCamelContext - Route: rpc-cliente started and consuming from: direct://solicitarLectura
+2025-10-30 20:42:12.140 INFO  [main] org.apache.camel.impl.engine.AbstractCamelContext - Route: rpc-servidor started and consuming from: direct://rpc.obtenerUltimo
+2025-10-30 20:42:12.140 INFO  [main] org.apache.camel.main.MainSupport - Camel started in: 0.940 seconds
+
+2025-10-30 20:42:13.421 INFO  [Camel (camel-1) thread #1 - file://input] file-transfer - 📥 Archivo recibido: sensores.csv
+2025-10-30 20:42:13.422 INFO  [Camel (camel-1) thread #1 - file://input] file-transfer - 📤 JSON hacia AgroAnalyzer: {"id_sensor":"S001","fecha":"2025-05-22","humedad":45,"temperatura":26.4}
+2025-10-30 20:42:13.423 INFO  [Camel (camel-1) thread #1 - file://input] file-transfer - 📤 JSON hacia AgroAnalyzer: {"id_sensor":"S002","fecha":"2025-05-22","humedad":50,"temperatura":25.1}
+2025-10-30 20:42:13.424 INFO  [Camel (camel-1) thread #1 - file://input] file-transfer - 📤 JSON hacia AgroAnalyzer: {"id_sensor":"S003","fecha":"2025-05-22","humedad":47,"temperatura":27.3}
+2025-10-30 20:42:13.425 INFO  [Camel (camel-1) thread #1 - file://input] file-transfer - ✅ Todos los registros enviados a AgroAnalyzer
+
+2025-10-30 20:42:13.440 INFO  [Camel (camel-1) thread #2 - seda://toAgroAnalyzer] shared-db - 📦 Recibido en AgroAnalyzer: {"id_sensor":"S001","fecha":"2025-05-22","humedad":45,"temperatura":26.4}
+2025-10-30 20:42:13.458 INFO  [Camel (camel-1) thread #2 - seda://toAgroAnalyzer] shared-db - ✅ Insert OK en MySQL
+2025-10-30 20:42:13.460 INFO  [Camel (camel-1) thread #2 - seda://toAgroAnalyzer] shared-db - 📦 Recibido en AgroAnalyzer: {"id_sensor":"S002","fecha":"2025-05-22","humedad":50,"temperatura":25.1}
+2025-10-30 20:42:13.474 INFO  [Camel (camel-1) thread #2 - seda://toAgroAnalyzer] shared-db - ✅ Insert OK en MySQL
+2025-10-30 20:42:13.475 INFO  [Camel (camel-1) thread #2 - seda://toAgroAnalyzer] shared-db - 📦 Recibido en AgroAnalyzer: {"id_sensor":"S003","fecha":"2025-05-22","humedad":47,"temperatura":27.3}
+2025-10-30 20:42:13.489 INFO  [Camel (camel-1) thread #2 - seda://toAgroAnalyzer] shared-db - ✅ Insert OK en MySQL
+
+2025-10-30 20:42:15.014 INFO  [Camel (camel-1) thread #3 - timer://rpcTest] rpc-cliente - [CLIENTE] Solicitando lectura del sensor S001
+2025-10-30 20:42:15.017 INFO  [Camel (camel-1) thread #3 - direct://rpc.obtenerUltimo] rpc-servidor - [SERVIDOR] Solicitud recibida para sensor S001
+2025-10-30 20:42:15.018 INFO  [Camel (camel-1) thread #3 - timer://rpcTest] rpc-cliente - [CLIENTE] Respuesta recibida: {"id":"S001","humedad":48,"temperatura":26.7,"fecha":"2025-05-22T10:30:00Z"}
